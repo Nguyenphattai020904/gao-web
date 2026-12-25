@@ -1,0 +1,70 @@
+---
+import text from "../fonts/barlow-500-latin.woff2?url";
+import textVi from "../fonts/barlow-500-vietnamese.woff2?url";
+import khuon from "../fonts/saira-stencil-latin.woff2?url";
+import khuonVi from "../fonts/saira-stencil-vietnamese.woff2?url";
+import Hieu from "../components/Hieu.astro";
+import { CHU, MOC } from "../chu.mjs";
+import { XUONG, dinh } from "../hang.mjs";
+import "../chu.css";
+import "../styles.css";
+import "../day-chuyen.css";
+import "../phan-duoi.css";
+
+const { lang = "vi", title, description } = Astro.props;
+const c = CHU[lang], nha = lang === "vi" ? "/" : "/en/", kia = lang === "vi" ? "/en/" : "/";
+const sdt = lang === "vi" ? XUONG.sdtChu : XUONG.sdtQuocTe, tel = lang === "vi" ? XUONG.sdt : "+84900000428";
+const t = title ?? c.tieuDe, d = description ?? c.moTa;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t}</title>
+    <meta name="description" content={d} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2a1c14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "vi" ? "vi_VN" : "en_US"} />
+    <meta property="og:title" content={t} />
+    <meta property="og:description" content={d} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(lang === "vi" ? "/chia-se.jpg" : "/chia-se-en.jpg", Astro.site)} />
+    <link rel="alternate" hreflang="vi" href={new URL("/", Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[khuon, khuonVi, text, textVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="mau" aria-label={lang === "vi" ? "Về bản mẫu này" : "About this demo"}>
+      <p>{c.demo[0]}<a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a>{c.demo[1]}</p>
+      <fieldset class="motion" data-pick-motion data-wait>
+        <legend>{c.chuyenDong}</legend>
+        {["full", "some", "off"].map((v, i) => <label><input type="radio" name="motion" value={v} /><span>{c.muc[i]}</span></label>)}
+      </fieldset>
+    </aside>
+    <header class="dau" id="dau">
+      <a class="hieu" href={nha} aria-label={lang === "vi" ? "Gáo, trang chính" : "Gáo, home"}><Hieu /><span>GÁO</span></a>
+      <nav aria-label={c.menu}>{c.nav.map(([href, ten]) => <a href={nha + href}>{ten}</a>)}</nav>
+      <a class="tieng" href={kia} lang={lang === "vi" ? "en" : "vi"} hreflang={lang === "vi" ? "en" : "vi"} aria-label={c.doiTiengNhan}>{c.doiTieng}</a>
+      <a class="so-goi" href={`tel:${tel}`}><span class="an">{c.goiXuong} </span>{sdt}</a>
+      <a class="nut" href={`${nha}#${MOC[lang].form}`}>{c.baoGia}</a>
+    </header>
+    <slot />
+    <footer class="chan">
+      <p class="hieu" aria-hidden="true"><Hieu /><span>GÁO</span></p>
+      <div>
+        <p>{dinh(c.chan.dc)} <a href={`tel:${tel}`}>{sdt}</a></p>
+        <p>{c.chan.gia}</p>
+      </div>
+      <ul>
+        <li><a href="https://nguyenphattai.id.vn/dich-vu/">{c.chan.lam}</a></li>
+        <li><a href={kia} lang={lang === "vi" ? "en" : "vi"}>{c.doiTieng}</a></li>
+        <li><a href="#dau">{c.chan.len}</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

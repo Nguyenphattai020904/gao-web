@@ -1,0 +1,66 @@
+---
+// Quy cách từng món. Mỗi món một mốc riêng để gửi link: /#than-gao, /en/#shell-charcoal
+import { CHU, MOC } from "../chu.mjs";
+import { HANG, congTenNo, dinh, so } from "../hang.mjs";
+import { coDo, hat, xepCont } from "../ve/bao-bi.mjs";
+import { inTheo } from "../ve/tieng.mjs";
+const { lang } = Astro.props;
+const c = CHU[lang], q = c.quy, vi = lang === "vi";
+const CO_HAT = [[0.35, 0.85, 3], [0.85, 1.4, 5], [1.4, 2.8, 12]];
+---
+
+<section class="quy" id={MOC[lang].quy} aria-labelledby="quy-ten">
+  <div class="quy-dau">
+    <h2 id="quy-ten">{q.ten}</h2>
+    <p>{q.mo}</p>
+  </div>
+  <div class="quy-than">
+    <nav class="quy-ds" aria-label={q.ds}><ul>{HANG.map((h) => <li><a href={`#${h.id[lang]}`} data-muc>{h[lang].ngan}</a></li>)}</ul></nav>
+    <div>
+      {HANG.map((h) => {
+        const t = h[lang], id = h.id[lang];
+        return (
+          <article class={`mon mon-${h.hinh}`} id={id} data-mon aria-labelledby={`${id}-ten`}>
+            <div class="mon-hinh">
+              <svg viewBox={{ xo: "0 130 440 280", cot: "10 130 460 280" }[h.hinh] ?? "0 20 440 390"} aria-hidden="true" set:html={inTheo(coDo(h.hinh, t.kho), lang)} />
+              <figure class="cont">
+                <svg viewBox="0 0 400 116" aria-hidden="true" set:html={xepCont(h.hinh, h.cong.loai)} />
+                <figcaption><b>{congTenNo(h, lang)}</b> {so(h.cong.so, lang)} {t.dvKien}, {so(h.cong.tan, lang)} {q.tan}</figcaption>
+              </figure>
+              {h.hinh === "com" && (
+                <figure class="hat">
+                  <ul>{CO_HAT.map(([a, b, s], i) => <li><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" set:html={hat(a, b, s)} /><span>{q.hatTen[i]}</span></li>)}</ul>
+                  <figcaption><i class="vach" aria-hidden="true"></i> {q.hat}, {q.thuoc}</figcaption>
+                </figure>
+              )}
+            </div>
+            <div class="mon-chu">
+              <h3 id={`${id}-ten`}>{t.ten}</h3>
+              <p>{t.loi}</p>
+              <dl class="chot">
+                <div><dt>{q.gia}</dt><dd>{c.giaTu(so(vi ? h.gia : h.usd, lang))}</dd></div>
+                <div><dt>{q.itNhat}</dt><dd>{t.itNhat}</dd></div>
+                <div><dt>{q.giao}</dt><dd>{c.ngay(h.giao[vi ? 0 : 1])}</dd></div>
+                <div><dt>{q.may}</dt><dd>{so(h.ngay, lang)} {q.tan}</dd></div>
+              </dl>
+              <table>
+                <caption class="an">{t.ten}</caption>
+                <tbody>
+                  {t.bang.map(([a, b]) => <tr><th scope="row">{a}</th><td>{dinh(b)}</td></tr>)}
+                  {vi && <tr><th scope="row">{q.xuat}</th><td>Từ 1 công ten nơ {congTenNo(h, lang)}, giao sau {h.giao[1]} ngày</td></tr>}
+                  <tr><th scope="row">{q.tuKhau}</th><td><a href={`#${MOC[lang].khau}-${h.khau}`}>{h.khau}. {c.day.khauDs[h.khau - 1].ten}</a></td></tr>
+                </tbody>
+              </table>
+              <p class="mon-nut">
+                <a class="nut" href={`#${MOC[lang].form}`} data-chon={h.hinh}>{q.hoi}</a>
+                <button class="nut-vien" type="button" data-chep-link={id} data-can-js>{q.chep}</button>
+                <span role="status" class="bao"></span>
+              </p>
+            </div>
+          </article>
+        );
+      })}
+      <p class="ghi">{q.mau}</p>
+    </div>
+  </div>
+</section>

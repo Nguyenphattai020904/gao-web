@@ -1,0 +1,46 @@
+---
+// Lịch giao, giấy tờ, trả tiền
+import { CHU, MOC } from "../chu.mjs";
+import { HANG } from "../hang.mjs";
+const { lang } = Astro.props;
+const c = CHU[lang], g = c.giao, DAI = 26;
+---
+
+<section class="giao" id={MOC[lang].giao} aria-labelledby="giao-ten">
+  <div class="giao-lich">
+    <h2 id="giao-ten">{g.ten}</h2>
+    <p>{g.mo}</p>
+    <ul class="chu-giai">{g.buoc.map((x, i) => <li><i class={`b${i + 1}`} aria-hidden="true"></i>{x}</li>)}</ul>
+    <ol class="lich">
+      {HANG.map((h) => {
+        const [a, b, d] = h.buoc;
+        return (
+          <li>
+            <a href={`#${h.id[lang]}`}>{h[lang].ngan}</a>
+            <svg viewBox={`0 0 ${DAI} 10`} preserveAspectRatio="none" aria-hidden="true">
+              {Array.from({ length: DAI / 2 + 1 }, (_, i) => <path class="ke" d={`M${i * 2} 0V10`} vector-effect="non-scaling-stroke" />)}
+              <rect class="b1" x="0" y="1.5" width={a} height="7" vector-effect="non-scaling-stroke" /><rect class="b2" x={a} y="1.5" width={b} height="7" vector-effect="non-scaling-stroke" /><rect class="b3" x={a + b} y="1.5" width={d} height="7" vector-effect="non-scaling-stroke" />
+            </svg>
+            <b>{c.ngay(h.giao[1])}</b>
+            <span class="an">{(h.hinh === "than" ? g.buocThan : g.buoc[0]) + ` ${a}, ${g.buoc[1]} ${b}, ${g.buoc[2]} ${d}`}</span>
+          </li>
+        );
+      })}
+      <li class="truc" aria-hidden="true"><span>{g.ngayThu}</span><ul>{Array.from({ length: DAI / 2 + 1 }, (_, i) => <li>{i * 2}</li>)}</ul></li>
+    </ol>
+    {g.trong && <p class="trong-nuoc">{g.trong} {HANG.map((h) => `${h[lang].ngan.toLowerCase()} ${h.giao[0]} ngày`).join(", ")}.</p>}
+  </div>
+  <div class="giay">
+    <h3>{g.giay}</h3>
+    <ul class="ke-giay">{g.giayDs.map((x) => <li>{x}</li>)}</ul>
+  </div>
+  <div class="tien">
+    <h3>{g.tien}</h3>
+    <p>{g.tienLoi}</p>
+  </div>
+  <div class="chung">
+    <h3>{g.chung}</h3>
+    <ul>{g.chungDs.map((x) => <li><b>{x}</b><span>{g.chungLoi}</span></li>)}</ul>
+    <p class="ghi">{g.chungGhi}</p>
+  </div>
+</section>

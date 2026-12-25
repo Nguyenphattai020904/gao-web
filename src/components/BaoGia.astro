@@ -1,0 +1,69 @@
+---
+// Form báo giá. Tin nhắn tự soạn ở src/scripts/bao-gia.js, cách tính số bao và công ten nơ ở src/hang.mjs
+import { CHU, MOC } from "../chu.mjs";
+import { HANG } from "../hang.mjs";
+const { lang } = Astro.props;
+const f = CHU[lang].form;
+---
+
+<section class="bao-gia" id={MOC[lang].form} aria-labelledby="form-ten">
+  <div class="form-dau">
+    <h2 id="form-ten">{f.ten}</h2>
+    <p data-can-js>{f.mo}</p>
+    <p data-tat-js>{f.tatJs}</p>
+  </div>
+  <form data-form data-can-js novalidate>
+    <div class="o rong">
+      <label for="f-mon">{f.mon}</label>
+      <select id="f-mon" name="mon">{HANG.map((h) => <option value={h.hinh}>{h[lang].ten}</option>)}</select>
+    </div>
+    <div class="o" data-o-loai>
+      <label for="f-loai">{f.loai}</label>
+      <select id="f-loai" name="loai">{HANG[0][lang].loai.map((x) => <option>{x}</option>)}</select>
+    </div>
+    <div class="o">
+      <label for="f-tan">{f.tan}</label>
+      <input id="f-tan" name="tan" type="text" inputmode="decimal" autocomplete="off" value={lang === "vi" ? "12,5" : "12.5"} aria-describedby="l-tan" />
+      <p class="loi-o" id="l-tan"></p>
+    </div>
+    <fieldset class="o rong">
+      <legend>{f.noi}</legend>
+      <div class="chon">{f.noiDs.map((x, i) => <label><input type="radio" name="noi" value={i} checked={i === (lang === "vi" ? 0 : 1)} /><span>{x}</span></label>)}</div>
+      <div class="them" data-cang hidden><label for="f-cang">{f.cang}</label><input id="f-cang" name="cang" type="text" autocomplete="off" /></div>
+    </fieldset>
+    <div class="o rong tick">
+      <label><input type="checkbox" name="mau" /><span>{f.mau}</span></label>
+      <label><input type="checkbox" name="xem" /><span>{f.xem}</span></label>
+    </div>
+    <div class="o" data-ngay hidden>
+      <label for="f-ngay">{f.ngay}</label>
+      <input id="f-ngay" name="ngay" type="date" aria-describedby="l-ngay" />
+      <p class="loi-o" id="l-ngay"></p>
+    </div>
+    <div class="o" data-ngay hidden>
+      <label for="f-gio">{f.gio}</label>
+      <select id="f-gio" name="gio">{f.gioDs.map((x) => <option>{x}</option>)}</select>
+    </div>
+    <div class="o">
+      <label for="f-ten">{f.ten2}</label>
+      <input id="f-ten" name="ten" type="text" autocomplete="name" aria-describedby="l-ten" />
+      <p class="loi-o" id="l-ten"></p>
+    </div>
+    <div class="o">
+      <label for="f-lien">{f.lien}</label>
+      <input id="f-lien" name="lien" type={f.lienLoai} autocomplete={f.lienLoai} placeholder={f.lienVd} aria-describedby="l-lien" />
+      <p class="loi-o" id="l-lien"></p>
+    </div>
+  </form>
+  <div class="phieu" data-can-js>
+    <h3>{f.tinTen}</h3>
+    <p class="tin" data-tin></p>
+    <p class="tam" data-tam></p>
+    <p class="phieu-nut">
+      <button class="nut" type="button" data-gui>{f.gui}</button>
+      <button class="nut-vien" type="button" data-chep>{f.chep}</button>
+    </p>
+    <p class="xong" role="status" data-xong></p>
+  </div>
+  <script src="../scripts/bao-gia.js"></script>
+</section>

@@ -1,0 +1,38 @@
+---
+// Màn đầu: bán gì, ở đâu, mua ít nhất bao nhiêu, giá từ bao nhiêu, gọi ai
+import { CHU, MOC } from "../chu.mjs";
+import { HANG, so } from "../hang.mjs";
+import { latCat } from "../ve/lat-cat.mjs";
+const { lang } = Astro.props;
+const c = CHU[lang], b = c.bangNhanh;
+---
+
+<section class="mo">
+  <div class="mo-chu">
+    <h1>{c.h1}</h1>
+    <p class="mo-loi">{c.mo}</p>
+    <div class="nhanh-bang">
+      <table>
+        <caption class="an">{b.ten}</caption>
+        <thead><tr>{b.cot.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+        <tbody>
+          {HANG.map((h) => (
+            <tr>
+              <th scope="row"><a href={`#${h.id[lang]}`}>{h[lang].ngan}</a></th>
+              <td>{h[lang].itNhat}</td>
+              <td class="gia">{c.giaTu(so(lang === "vi" ? h.gia : h.usd, lang))}</td>
+              <td>{c.ngay(h.giao[lang === "vi" ? 0 : 1])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="ghi">{b.ghi}</p>
+    <p class="mo-nut"><a class="nut" href={`#${MOC[lang].form}`}>{c.baoGia}</a> <a class="nut-vien" href={`#${MOC[lang].day}`}>{c.day.ten}</a></p>
+  </div>
+  <figure class="lat">
+    <svg viewBox="0 -46 640 652" aria-hidden="true" set:html={latCat() + `<g class="chi"><path d="M150 176L104 74M462 172L548 74M436 374L540 498M300 330L112 494"/><circle cx="150" cy="176" r="6"/><circle cx="462" cy="172" r="6"/><circle cx="436" cy="374" r="6"/><circle cx="300" cy="330" r="6"/></g>`} />
+    <ul>{[0, 1, 2, 3].map((i) => c.lat.lop[i]).map(([ten, pt, ra]) => <li><b>{ten} <span>{pt}</span></b> {ra}</li>)}</ul>
+    <figcaption><span class="an">{c.lat.ten}. </span>{c.lat.ghi}</figcaption>
+  </figure>
+</section>

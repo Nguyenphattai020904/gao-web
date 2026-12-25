@@ -1,0 +1,34 @@
+---
+// Xin mẫu thử, hẹn xem xưởng, vô xưởng mặc gì
+import { CHU, MOC } from "../chu.mjs";
+import { nguoi } from "../ve/dung-cu.mjs";
+import { khayMau } from "../ve/bao-bi.mjs";
+const { lang } = Astro.props;
+const x = CHU[lang].xem, f = `#${MOC[lang].form}`;
+const khach = nguoi({ tay: [[34, -92], [-30, -88]] });
+---
+
+<section class="xem" id={MOC[lang].xem} aria-labelledby="xem-ten">
+  <h2 id="xem-ten">{x.ten}</h2>
+  <div class="xem-mau">
+    <svg viewBox="0 0 556 120" aria-hidden="true" set:html={khayMau()} />
+    <h3>{x.mauTen}</h3>
+    <p>{x.mauLoi}</p>
+    <p><a class="nut" href={f} data-tick="mau">{x.mauNut}</a></p>
+  </div>
+  <div class="xem-xuong">
+    <h3>{x.xuongTen}</h3>
+    <p>{x.xuongLoi}</p>
+    <p><a class="nut" href={f} data-tick="xem">{x.xuongNut}</a></p>
+    <h4>{x.duong}</h4>
+    <p>{x.duongLoi}</p>
+  </div>
+  <figure class="mac">
+    <figcaption>{x.mac}</figcaption>
+    <div>
+      <svg viewBox="0 0 420 440" aria-hidden="true" set:html={`<path d="M96 424V30Q96 18 108 18H312Q324 18 324 30V424Z" fill="#dbe3e3" stroke="#2a1c14" stroke-width="3"/><path d="M112 424V34H308V424Z" fill="#46565a" stroke="#2a1c14" stroke-width="2"/><g fill="#a9dcdf" fill-opacity=".32" stroke="#dbe3e3" stroke-width="2">${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${112 + i * 33} 34H${142 + i * 33}V424H${112 + i * 33}Z"/>`).join("")}</g><path d="M20 424H400" stroke="#2a1c14" stroke-width="3"/><path d="M20 430H400" stroke="#d9f23b" stroke-width="9"/><g transform="translate(206 422) scale(1.86)">${khach}</g><g class="chi"><path d="M228 74L330 60M196 118L92 134M244 220L336 236M180 412L88 372"/><circle cx="228" cy="74" r="5"/><circle cx="224" cy="110" r="0"/><circle cx="196" cy="118" r="5"/><circle cx="244" cy="220" r="5"/><circle cx="180" cy="412" r="5"/></g>`} />
+      <ul>{x.macDs.map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <p>{x.macThem}</p>
+  </figure>
+</section>

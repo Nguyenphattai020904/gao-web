@@ -1,0 +1,71 @@
+# Gáo, trang mẫu cho xưởng chế biến dừa
+
+Trang mẫu do Nguyễn Phát Tài làm. Thương hiệu, giá, quy cách, năng suất, số điện thoại và địa chỉ đều là giả định.
+Tiếng Việt ở `/`, tiếng Anh viết cho người mua nước ngoài ở `/en/`.
+
+## Chạy
+
+```
+npm install
+npm run dev       # xem lúc đang sửa
+npm run build     # ra thư mục dist/
+npm run preview   # xem bản đã build
+```
+
+## Sửa ở đâu
+
+| Muốn sửa | Mở file |
+| --- | --- |
+| Giá, mức mua ít nhất, số ngày giao, quy cách, số bao một công ten nơ | `src/hang.mjs` |
+| Mọi câu chữ khác, cả hai tiếng | `src/chu.mjs` |
+| Số điện thoại, email | `XUONG` ở đầu `src/hang.mjs`, và hai câu `tatJs` trong `src/chu.mjs` |
+| Hình tám khâu máy | `src/ve/khau.mjs` |
+| Hình đầu dây, xe tải | `src/ve/dau-cuoi.mjs` |
+| Hình bao, thùng, phuy, công ten nơ | `src/ve/bao-bi.mjs` |
+| Màu | đầu `src/styles.css` và `MAU` trong `src/ve/dung-cu.mjs` |
+| Cách trái dừa đi theo tay cuộn | `src/scripts/day-chuyen.js` |
+| Cách soạn tin báo giá | `src/scripts/bao-gia.js` |
+
+Đổi tựa hoặc hình thì chạy `node cong-cu/chia-se.mjs` để làm lại hai hình hiện ra khi dán link.
+
+Mỗi món có link riêng, ví dụ `/#than-gao` và `/en/#shell-charcoal`. Đổi `id` trong `src/hang.mjs` là link cũ hỏng.
+
+## Kiểm
+
+```
+npm run build
+node kiem/thu.mjs                                      # bài thử riêng, chừng 40 giây
+node kiem/thu.mjs form                                 # chỉ chạy bài có chữ "form" trong tên
+node D:/TAI/landing-chung/kiem.mjs gao-web /en/        # bộ kiểm chung
+node kiem/chup-day.mjs some 1440 900 / 0,3,6           # chụp dây chuyền ở vài khâu
+node kiem/chup-trang.mjs off                           # chụp cả trang, hai tiếng, hai cỡ màn
+```
+
+Git Bash đổi `/en/` thành đường dẫn Windows. Gõ thêm `MSYS_NO_PATHCONV=1` ở đầu lệnh, hoặc chạy bằng PowerShell.
+Các lệnh kiểm và làm hình mượn `playwright-core` của `D:/TAI/de-web/mau-3d`, và cần máy có Chrome.
+
+## Số liệu lấy từ đâu
+
+Giá, năng suất, mức mua ít nhất và số ngày giao là tự đặt cho hợp lý. Thứ tự khâu và mốc quy cách dựa theo các nguồn dưới đây.
+
+Đã mở ra đọc:
+
+- Tetra Pak, Coconut Handbook, chương Coconut food production: <https://coconuthandbook.tetrapak.com/chapter/coconut-food-production>. Thứ tự khâu, hấp 80 °C trong 5 phút, độ ẩm sau sấy, ép trục vít, tách dầu, cơm dừa béo thấp làm từ bã ép. Chương này cũng dẫn lại Codex 177 và Codex 240.
+- CBI, Entering the European market for desiccated coconut: <https://www.cbi.eu/node/7818>. Ba cỡ hạt, độ ẩm 3%, bao 25 kg, 500 bao một công ten nơ 20 feet, hạn dùng, mã HS 0801.11, mức sulfite.
+- SPC, sổ tay làm dầu dừa tinh khiết của D. Bawalan: <https://www.service-public.pf/dag/wp-content/uploads/sites/28/2021/08/Processing-Manual-for-Virgin-Coconut-Oil.pdf>. Đập gáo, gọt vỏ lụa, nhiệt độ sấy.
+- scp.gov.vn, dây chuyền sấy cơm dừa tầng sôi: <https://scp.gov.vn/tin-tuc/t225/xuat-khau-day-chuyen-say-com-dua-theo-cong-nghe-tang-soi.html>. Nghiền, hấp, sấy tầng sôi ba vùng, dưới 3% ẩm, sàng.
+- Lương Quới, sản xuất sạch hơn: <https://www.luongquoi.vn/cong-ty-tnhh-mtv-che-bien-dua-luong-quoi-tien-phong-ap-dung-mo-hinh-san-xuat-sach-hon>. Lò hơi đốt gáo.
+- Wikipedia, Coir và Coconut milk: <https://en.wikipedia.org/wiki/Coir>, <https://en.wikipedia.org/wiki/Coconut_milk>.
+
+Chỉ thấy qua kết quả tìm kiếm, chưa mở được bản gốc. Làm cho khách thật thì phải tra lại:
+
+- Mốc than gáo và dầu dừa của APCC.
+- Tỉ lệ vỏ, cơm, gáo, nước trong một trái (35, 28, 12, 25%): bảng 9-10 trong tài liệu Tropical Palms của FAO, ghi nguồn Cơ quan Dừa Philippines 1979.
+- Quy định chở than bằng đường biển từ 1/1/2026: UN 1361, loại 4.2, để nguội 14 ngày, dưới 40 °C.
+- Trọng lượng kiện xơ và số kiện một công ten nơ 40 feet cao.
+
+Chưa xác nhận được: mã HS của nước cốt dừa, nên trang ghi "chốt theo tờ khai từng lô". Mã 4402.20 của than gáo cũng chưa đọc được câu chữ gốc.
+
+## Phông chữ
+
+Saira Stencil One, Barlow, Barlow Condensed. Cả ba theo giấy phép OFL, kèm trong `src/fonts/`.

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import BaoGia from "./BaoGia.astro";
+import DayChuyen from "./DayChuyen.astro";
+import GiaoHang from "./GiaoHang.astro";
+import Mo from "./Mo.astro";
+import QuyCach from "./QuyCach.astro";
+import XemXuong from "./XemXuong.astro";
+import { DINH_NGHIA } from "../ve/dung-cu.mjs";
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <Fragment set:html={DINH_NGHIA} />
+  <main>
+    <Mo lang={lang} />
+    <DayChuyen lang={lang} />
+    <QuyCach lang={lang} />
+    <GiaoHang lang={lang} />
+    <XemXuong lang={lang} />
+    <BaoGia lang={lang} />
+  </main>
+</Base>

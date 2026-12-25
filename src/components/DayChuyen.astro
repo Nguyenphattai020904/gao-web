@@ -1,0 +1,77 @@
+---
+// Dây chuyền: tám khâu, một trái dừa đi suốt. Hình ở src/ve/, chữ ở src/chu.mjs, chuyển động ở src/scripts/day-chuyen.js.
+import { CHU, MOC } from "../chu.mjs";
+import { HANG, congTenNo, dinh, so } from "../hang.mjs";
+import { DANG, KHAU, MANH } from "../ve/khau.mjs";
+import { KHO_XE, nhap, xe } from "../ve/dau-cuoi.mjs";
+import { inTheo } from "../ve/tieng.mjs";
+const { lang } = Astro.props;
+const c = CHU[lang].day, moc = MOC[lang];
+const raO = (i) => HANG.filter((h) => h.khau === i);
+const thuTu = [1, 2, 6, 8].flatMap(raO);
+---
+
+<section class="day" id={moc.day} aria-labelledby="day-ten" data-day>
+  <div class="san-khau" data-san>
+    <div class="cua-so">
+      <div class="truot" data-truot>
+        <ol>
+          <li class="khau nhap" data-khau="0">
+            <div class="chu" data-chu>
+              <h2 id="day-ten">{c.ten}</h2>
+              <p>{c.mo}</p>
+              <p><a class="nut-vien" href={`#${moc.quy}`} data-bo-qua>{c.boQua}</a></p>
+            </div>
+            <div class="hinh">
+              <svg class="ve sau" viewBox="0 0 440 600" aria-hidden="true" set:html={nhap + `<path class="loi" data-ngang="M352 357H404" data-doc="M40 384V600"/>`} />
+              <div class="nhan"><p><b>{c.bai[0]}</b> {dinh(c.bai[1])}</p></div>
+            </div>
+          </li>
+          {KHAU.map((k, i) => {
+            const ra = raO(i + 1), t = c.khauDs[i];
+            return (
+              <li class:list={["khau", { le: i % 2, "khong-hang": !ra.length }]} id={`${moc.khau}-${i + 1}`} data-khau={i + 1} data-doi={k.doi} data-doi2={k.doi2} data-dang={k.dang.join(" ")}>
+                <div class="chu" data-chu>
+                  <h3><span class="so"><span class="an">{c.khau} </span>{i + 1}</span> {t.ten}</h3>
+                  <p>{dinh(t.loi)}</p>
+                </div>
+                <div class="hinh">
+                  <svg class="ve sau" viewBox="0 0 440 600" aria-hidden="true" set:html={inTheo(k.sau, lang) + `<path class="loi" data-ngang="${k.duong}" data-doc="${k.doc}"/>`} />
+                  <svg class="ve truoc" viewBox="0 0 440 600" aria-hidden="true" set:html={`<g class="hang-ra">${inTheo(k.hangRa, lang)}</g>` + k.nhanh.map((b) => `<g class="nhanh" data-tre="${b.tre ?? 0}"><path class="loi" d="${b.d}"/>${Array.from({ length: b.so }, () => `<g class="manh">${MANH[b.manh]()}</g>`).join("")}</g>`).join("") + inTheo(k.truoc, lang)} />
+                  <div class="nhan">
+                    {ra.map((h) => <a href={`#${h.id[lang]}`}><b>{h[lang].ngan}</b> <span class="ky">{so(h.me, lang)} kg</span><span class="coi">{c.xem}</span></a>)}
+                    {t.phu && <p><b>{t.phu[0]}</b> {dinh(t.phu[1])}</p>}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+          <li class="khau xe" data-khau="9">
+            <div class="chu" data-chu>
+              <h3>{c.cuoi}</h3>
+              <p>{dinh(c.cuoiLoi)}</p>
+              <p><a class="nut-vien" href={`#${moc.form}`}>{CHU[lang].baoGia}</a></p>
+            </div>
+            <div class="hinh"><svg class="ve sau" viewBox={`0 0 ${KHO_XE} 600`} preserveAspectRatio="xMinYMin slice" aria-hidden="true" set:html={inTheo(xe, lang)} />
+              <div class="cho">
+                <p>{c.cho}</p>
+                <ul>{HANG.map((h) => <li><b>{so(h.cong.so, lang)} {h[lang].dvKien}</b> {h[lang].ngan}, {congTenNo(h, lang)}</li>)}</ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div class="trai" data-trai aria-hidden="true" hidden>
+          {Object.entries(DANG).map(([ten, hinh]) => <svg viewBox="-40 -40 80 80" data-ten={ten} set:html={`<g class="lan">${ten === "bao" ? inTheo(hinh, lang) : hinh}</g>`} />)}
+        </div>
+      </div>
+    </div>
+    <div class="dem">
+      <p>{c.tu}</p>
+      <ul>{thuTu.map((h) => <li data-dem={h.khau}><span>{h[lang].ngan}</span> <b>{so(h.me, lang)} kg</b></li>)}</ul>
+    </div>
+    <nav class="ray" aria-label={c.ray}>
+      <ol>{c.khauDs.map((t, i) => <li><a href={`#${moc.khau}-${i + 1}`} data-toi={i + 1}><span>{i + 1}</span> {t.ten}</a></li>)}</ol>
+    </nav>
+  </div>
+  <script src="../scripts/day-chuyen.js"></script>
+</section>

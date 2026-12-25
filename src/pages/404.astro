@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { CHU } from "../chu.mjs";
+import { DUA } from "../ve/dung-cu.mjs";
+---
+
+<Base title="Không có trang này, Gáo" description="Đường dẫn sai.">
+  <main class="lac">
+    <svg viewBox="-150 -40 300 80" aria-hidden="true" set:html={`<g transform="translate(-90 0)">${DUA.gao()}</g><g transform="translate(-30 2)">${DUA.nau()}</g><g transform="translate(28 3)">${DUA.trang()}</g><g transform="translate(88 6)">${DUA.nua()}</g>`} />
+    <h1>{CHU.vi.lac[0]}</h1>
+    <p>{CHU.vi.lac[1]} <a href="/">{CHU.vi.lac[2]}</a></p>
+    <p lang="en">{CHU.en.lac[1]} <a href="/en/">{CHU.en.lac[2]}</a></p>
+  </main>
+</Base>
