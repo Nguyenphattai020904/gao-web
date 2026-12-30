@@ -11,7 +11,7 @@ Trái dừa đi qua tám khâu máy theo tay cuộn, có form báo giá, tiếng
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -26,6 +26,13 @@ npm run dev       # xem lúc đang sửa
 npm run build     # ra thư mục dist/
 npm run preview   # xem bản đã build
 ```
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** nhân viên thu mua trong và ngoài nước. Họ cần quy cách, mức mua ít nhất, năng suất, đóng gói, ngày giao, xin mẫu.
+- **Điểm nhấn:** cuộn trang thì một trái dừa đi dọc tám khâu máy, khâu nào tách ra phần gì thì phần đó thành món bán.
+- **Nhìn:** chỗ sản xuất thật: nền trắng lạnh, nâu gáo dừa, vàng chanh của vạch sơn trong xưởng, chữ khuôn đục lỗ như in trên thùng hàng. Chữ Saira Stencil One và Barlow.
+- **Giữ nguyên khi sửa:** bảng quy cách nằm ngay màn đầu. Mỗi món một link riêng. Hai tiếng phải đủ ý như nhau.
 
 ## Sửa ở đâu
 
@@ -51,13 +58,13 @@ Mỗi món có link riêng, ví dụ `/#than-gao` và `/en/#shell-charcoal`. Đ�
 npm run build
 node kiem/thu.mjs                                      # bài thử riêng, chừng 40 giây
 node kiem/thu.mjs form                                 # chỉ chạy bài có chữ "form" trong tên
-node D:/TAI/landing-chung/kiem.mjs gao-web /en/        # bộ kiểm chung
+node kiem/chung.mjs /en/        # bộ kiểm chung
 node kiem/chup-day.mjs some 1440 900 / 0,3,6           # chụp dây chuyền ở vài khâu
 node kiem/chup-trang.mjs off                           # chụp cả trang, hai tiếng, hai cỡ màn
 ```
 
 Git Bash đổi `/en/` thành đường dẫn Windows. Gõ thêm `MSYS_NO_PATHCONV=1` ở đầu lệnh, hoặc chạy bằng PowerShell.
-Các lệnh kiểm và làm hình mượn `playwright-core` của `D:/TAI/de-web/mau-3d`, và cần máy có Chrome.
+Cần Google Chrome cài sẵn trên máy. `npm run kiem` chạy hết các bài kiểm.
 
 ## Số liệu lấy từ đâu
 

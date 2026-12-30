@@ -2,12 +2,11 @@
 // Chạy lại sau khi đổi tên, đổi tựa hoặc đổi hình vẽ: node cong-cu/chia-se.mjs
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { DINH_NGHIA, DUA } from "../src/ve/dung-cu.mjs";
 import { KHAU } from "../src/ve/khau.mjs";
 import { nhap } from "../src/ve/dau-cuoi.mjs";
 import { inTheo } from "../src/ve/tieng.mjs";
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
+import { chromium } from "playwright-core";
 const goc = path.resolve(import.meta.dirname, "..");
 const phong = (f) => `url(data:font/woff2;base64,${fs.readFileSync(`${goc}/src/fonts/${f}`).toString("base64")}) format("woff2")`;
 const CHU = {
